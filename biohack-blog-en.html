@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioEdge — Performance Optimization & Biohacking</title>
+  <meta name="description" content="Honest reviews and science-backed guides on biohacking, sleep optimization, nootropics, and wearables." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0f0f0f;
+      --white: #ffffff;
+      --gray-50: #f9f9f9;
+      --gray-100: #f2f2f2;
+      --gray-300: #d1d1d1;
+      --gray-500: #737373;
+      --gray-700: #404040;
+      --tag-bg: #f0f0f0;
+      --font: 'Lora', 'Georgia', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --max-w: 1100px;
+    }
+
+    body { font-family: var(--font-sans); color: var(--black); background: var(--white); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; display: block; }
+
+    /* ── HEADER ── */
+    header {
+      border-bottom: 1px solid var(--gray-300);
+      position: sticky; top: 0;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: var(--max-w); margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; height: 60px;
+    }
+    .logo { font-family: var(--font); font-size: 1.35rem; font-weight: bold; letter-spacing: -0.5px; }
+    .logo span { color: var(--gray-500); }
+    nav { display: flex; gap: 28px; font-size: 0.88rem; color: var(--gray-700); }
+    nav a:hover { color: var(--black); }
+    .nav-cta {
+      background: var(--black); color: var(--white) !important;
+      padding: 7px 16px; border-radius: 4px; font-size: 0.85rem;
+    }
+    .nav-cta:hover { opacity: 0.85; text-decoration: none !important; }
+
+    /* ── HERO ── */
+    .hero {
+      border-bottom: 1px solid var(--gray-300);
+      padding: 56px 24px 48px; text-align: center; background: var(--gray-50);
+    }
+    .hero-tag {
+      display: inline-block; font-size: 0.75rem; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--gray-500); margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: var(--font); font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: normal; line-height: 1.2; max-width: 680px; margin: 0 auto 16px;
+    }
+    .hero p { color: var(--gray-500); font-size: 1rem; max-width: 520px; margin: 0 auto 28px; }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--black); color: var(--white);
+      padding: 11px 24px; border-radius: 4px; font-size: 0.9rem; font-weight: 500;
+    }
+    .btn-secondary {
+      border: 1px solid var(--gray-300); padding: 11px 24px;
+      border-radius: 4px; font-size: 0.9rem; color: var(--gray-700);
+    }
+    .btn-primary:hover, .btn-secondary:hover { opacity: 0.8; text-decoration: none; }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: var(--max-w); margin: 0 auto; padding: 48px 24px;
+      display: grid; grid-template-columns: 1fr 300px; gap: 48px;
+    }
+    @media (max-width: 768px) {
+      .container { grid-template-columns: 1fr; }
+      nav .hide-mobile { display: none; }
+    }
+
+    /* ── SECTION LABELS ── */
+    .section-label {
+      font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--gray-500); border-bottom: 1px solid var(--gray-300);
+      padding-bottom: 10px; margin-bottom: 28px; font-weight: 600;
+    }
+
+    /* ── FEATURED POST ── */
+    .featured-post {
+      border: 1px solid var(--gray-300); border-radius: 6px; overflow: hidden;
+      margin-bottom: 40px; display: grid; grid-template-columns: 1fr 1fr;
+    }
+    @media (max-width: 600px) { .featured-post { grid-template-columns: 1fr; } }
+    .featured-img {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 220px; display: flex; align-items: center; justify-content: center; font-size: 4rem;
+    }
+    .featured-body { padding: 28px; }
+    .post-tag {
+      display: inline-block; background: var(--tag-bg); color: var(--gray-700);
+      font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+      padding: 3px 8px; border-radius: 3px; margin-bottom: 12px; font-weight: 600;
+    }
+    .featured-body h2 {
+      font-family: var(--font); font-size: 1.45rem; font-weight: normal;
+      line-height: 1.3; margin-bottom: 10px;
+    }
+    .featured-body h2 a:hover { text-decoration: underline; }
+    .post-meta { font-size: 0.8rem; color: var(--gray-500); margin-bottom: 12px; }
+    .featured-body p { font-size: 0.9rem; color: var(--gray-700); line-height: 1.65; margin-bottom: 18px; }
+    .read-more {
+      font-size: 0.83rem; font-weight: 600;
+      border-bottom: 1px solid var(--black); padding-bottom: 1px;
+    }
+    .read-more:hover { opacity: 0.6; text-decoration: none; }
+
+    /* ── POST GRID ── */
+    .post-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 40px; }
+    @media (max-width: 600px) { .post-grid { grid-template-columns: 1fr; } }
+    .post-card { border: 1px solid var(--gray-300); border-radius: 6px; overflow: hidden; }
+    .card-img {
+      height: 140px; display: flex; align-items: center; justify-content: center; font-size: 2.8rem;
+    }
+    .card-img.sleep { background: linear-gradient(135deg, #0d1b2a, #1b4332); }
+    .card-img.nootropics { background: linear-gradient(135deg, #1a1a2e, #4a4e69); }
+    .card-img.wearables { background: linear-gradient(135deg, #1d3557, #457b9d); }
+    .card-img.supplements { background: linear-gradient(135deg, #2d6a4f, #1b4332); }
+    .card-body { padding: 18px; }
+    .card-body h3 {
+      font-family: var(--font); font-size: 1.05rem; font-weight: normal;
+      line-height: 1.35; margin-bottom: 8px;
+    }
+    .card-body h3 a:hover { text-decoration: underline; }
+    .card-body p { font-size: 0.82rem; color: var(--gray-500); line-height: 1.55; }
+
+    /* ── POST LIST ── */
+    .post-list { display: flex; flex-direction: column; gap: 0; }
+    .post-list-item {
+      padding: 18px 0; border-bottom: 1px solid var(--gray-100);
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+    .post-list-item:last-child { border-bottom: none; }
+    .post-num {
+      font-family: var(--font); font-size: 1.6rem; color: var(--gray-300);
+      line-height: 1; min-width: 32px; padding-top: 2px;
+    }
+    .post-list-body h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; line-height: 1.3; }
+    .post-list-body h4 a:hover { text-decoration: underline; }
+    .post-list-body p { font-size: 0.8rem; color: var(--gray-500); }
+
+    /* ── SIDEBAR ── */
+    aside { display: flex; flex-direction: column; gap: 32px; }
+    .sidebar-widget { border: 1px solid var(--gray-300); border-radius: 6px; padding: 22px; }
+    .widget-title {
+      font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+      font-weight: 700; color: var(--gray-500); margin-bottom: 16px;
+    }
+
+    /* Email widget */
+    .email-widget { background: var(--black); color: var(--white); border-color: var(--black); }
+    .email-widget .widget-title { color: rgba(255,255,255,0.6); }
+    .email-widget h3 { font-family: var(--font); font-size: 1.1rem; font-weight: normal; margin-bottom: 8px; }
+    .email-widget p { font-size: 0.82rem; color: rgba(255,255,255,0.7); margin-bottom: 16px; }
+    .email-form { display: flex; flex-direction: column; gap: 8px; }
+    .email-form input {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white); padding: 9px 12px; border-radius: 4px; font-size: 0.85rem; width: 100%;
+    }
+    .email-form input::placeholder { color: rgba(255,255,255,0.4); }
+    .email-form button {
+      background: var(--white); color: var(--black); border: none;
+      padding: 10px; border-radius: 4px; font-size: 0.85rem; font-weight: 600; cursor: pointer; width: 100%;
+    }
+    .email-form button:hover { opacity: 0.9; }
+    .email-note { font-size: 0.72rem; color: rgba(255,255,255,0.4); text-align: center; margin-top: 4px; }
+
+    /* Top picks */
+    .top-pick {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 12px 0; border-bottom: 1px solid var(--gray-100);
+    }
+    .top-pick:last-child { border-bottom: none; padding-bottom: 0; }
+    .pick-icon { font-size: 1.6rem; min-width: 36px; }
+    .pick-name { font-size: 0.88rem; font-weight: 600; margin-bottom: 2px; }
+    .pick-desc { font-size: 0.78rem; color: var(--gray-500); margin-bottom: 4px; }
+    .pick-commission { font-size: 0.75rem; color: var(--gray-700); font-weight: 600; }
+    .pick-link {
+      display: inline-block; font-size: 0.73rem; font-weight: 600;
+      background: var(--black); color: var(--white);
+      padding: 3px 8px; border-radius: 3px; margin-top: 4px;
+    }
+    .pick-link:hover { opacity: 0.75; text-decoration: none; }
+
+    /* Categories */
+    .cat-list { display: flex; flex-direction: column; gap: 8px; }
+    .cat-item {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.87rem; padding: 6px 0; border-bottom: 1px solid var(--gray-100);
+    }
+    .cat-item:last-child { border-bottom: none; }
+    .cat-count {
+      background: var(--gray-100); font-size: 0.72rem;
+      padding: 2px 7px; border-radius: 10px; color: var(--gray-500);
+    }
+
+    /* Score badge */
+    .score-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--black); color: var(--white);
+      font-size: 0.75rem; font-weight: 700; padding: 3px 8px; border-radius: 3px; margin-left: 8px;
+    }
+
+    /* ── DISCLOSURE ── */
+    .disclosure {
+      background: var(--gray-50); border-top: 1px solid var(--gray-300);
+      padding: 14px 24px; text-align: center; font-size: 0.75rem; color: var(--gray-500);
+    }
+
+    /* ── FOOTER ── */
+    footer { background: var(--black); color: rgba(255,255,255,0.7); padding: 40px 24px 28px; }
+    .footer-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 32px;
+    }
+    @media (max-width: 600px) { .footer-inner { grid-template-columns: 1fr; gap: 24px; } }
+    .footer-brand .logo { color: var(--white); font-size: 1.2rem; margin-bottom: 10px; }
+    .footer-brand p { font-size: 0.82rem; line-height: 1.6; }
+    .footer-col h4 { color: var(--white); font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 14px; }
+    .footer-col a { display: block; font-size: 0.82rem; margin-bottom: 8px; color: rgba(255,255,255,0.6); }
+    .footer-col a:hover { color: var(--white); text-decoration: none; }
+    .footer-bottom {
+      max-width: var(--max-w); margin: 0 auto;
+      border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;
+      display: flex; justify-content: space-between;
+      font-size: 0.75rem; color: rgba(255,255,255,0.4); flex-wrap: wrap; gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">Bio<span>Edge</span></div>
+    <nav>
+      <a href="#" class="hide-mobile">Sleep</a>
+      <a href="#" class="hide-mobile">Nootropics</a>
+      <a href="#" class="hide-mobile">Wearables</a>
+      <a href="#" class="hide-mobile">Supplements</a>
+      <a href="#" class="nav-cta">Get Newsletter</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-tag">🔬 Biohacking · Performance · Longevity</span>
+  <h1>Optimize yourself with science — not hype</h1>
+  <p>Honest reviews and practical guides on sleep optimization, nootropics, wearables, and supplements.</p>
+  <div class="hero-actions">
+    <a href="#" class="btn-primary">See Latest Reviews</a>
+    <a href="#" class="btn-secondary">Biohacking Starter Guide →</a>
+  </div>
+</section>
+
+<!-- DISCLOSURE -->
+<div class="disclosure">
+  ⚠️ <strong>Disclosure:</strong> Some links on this page are affiliate links. We may earn a commission when you purchase through them — at no extra cost to you. We only recommend products we've actually tested.
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+  <main>
+
+    <!-- FEATURED -->
+    <div class="section-label">Featured</div>
+    <article class="featured-post">
+      <div class="featured-img">🛏️</div>
+      <div class="featured-body">
+        <span class="post-tag">Sleep</span>
+        <h2><a href="#">Eight Sleep Pod 4 Review: I Slept on It for 30 Nights — Here's the Truth</a></h2>
+        <div class="post-meta">May 15, 2026 · 12 min read <span class="score-badge">★ 9.1/10</span></div>
+        <p>After 30 consecutive nights with the Pod 4, my HRV increased by 18% and deep sleep improved by 23 minutes per night. But is $2,195 actually worth it? This is the most comprehensive breakdown you'll find.</p>
+        <a href="#" class="read-more">Read full review →</a>
+      </div>
+    </article>
+
+    <!-- POST GRID -->
+    <div class="section-label">Reviews & Guides</div>
+    <div class="post-grid">
+      <article class="post-card">
+        <div class="card-img nootropics">🧠</div>
+        <div class="card-body">
+          <span class="post-tag">Nootropics</span>
+          <h3><a href="#">Onnit Alpha Brain Review 2026: Does It Actually Work?</a></h3>
+          <div class="post-meta">8 min read <span class="score-badge">7.8/10</span></div>
+          <p>60-day trial with double-blind tracking. The results were surprising.</p>
+        </div>
+      </article>
+      <article class="post-card">
+        <div class="card-img wearables">⌚</div>
+        <div class="card-body">
+          <span class="post-tag">Wearables</span>
+          <h3><a href="#">Oura Ring Gen 4 vs Whoop 5.0: Which One Do You Actually Need?</a></h3>
+          <div class="post-meta">10 min read <span class="score-badge">Comparison</span></div>
+          <p>I wore both simultaneously for 45 days. Here's the real verdict.</p>
+        </div>
+      </article>
+      <article class="post-card">
+        <div class="card-img supplements">💊</div>
+        <div class="card-body">
+          <span class="post-tag">Supplements</span>
+          <h3><a href="#">AG1 Athletic Greens Review: Worth $99/Month?</a></h3>
+          <div class="post-meta">9 min read <span class="score-badge">8.3/10</span></div>
+          <p>Ingredient analysis, competitor comparison, and whether I'll keep subscribing.</p>
+        </div>
+      </article>
+      <article class="post-card">
+        <div class="card-img sleep">😴</div>
+        <div class="card-body">
+          <span class="post-tag">Sleep</span>
+          <h3><a href="#">5 Free Sleep Optimization Protocols (No Gadgets Required)</a></h3>
+          <div class="post-meta">6 min read</div>
+          <p>Simple changes that increased deep sleep by 40% — with actual scientific evidence.</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- TOP ARTICLES LIST -->
+    <div class="section-label">Most Read</div>
+    <div class="post-list">
+      <div class="post-list-item">
+        <div class="post-num">01</div>
+        <div class="post-list-body">
+          <h4><a href="#">Biohacking Starter Guide 2026: Where Do You Even Begin?</a></h4>
+          <p>Sleep · Nootropics · Wearables · Supplements — in the right order of priority</p>
+        </div>
+      </div>
+      <div class="post-list-item">
+        <div class="post-num">02</div>
+        <div class="post-list-body">
+          <h4><a href="#">Lion's Mane Mushroom: Evidence-Based Benefits + Dosage</a></h4>
+          <p>Real science, not marketing. What works, what doesn't.</p>
+        </div>
+      </div>
+      <div class="post-list-item">
+        <div class="post-num">03</div>
+        <div class="post-list-body">
+          <h4><a href="#">What Is HRV and Why It Matters More Than You Think</a></h4>
+          <p>A complete guide to Heart Rate Variability for beginners starting to track their health</p>
+        </div>
+      </div>
+      <div class="post-list-item">
+        <div class="post-num">04</div>
+        <div class="post-list-body">
+          <h4><a href="#">My Optimal Morning Stack: What I Take at 6am and Why</a></h4>
+          <p>Creatine, Magnesium, AG1, Lion's Mane — the reasoning and timing for each</p>
+        </div>
+      </div>
+      <div class="post-list-item">
+        <div class="post-num">05</div>
+        <div class="post-list-body">
+          <h4><a href="#">Magnesium Glycinate for Sleep: Dosage & Timing</a></h4>
+          <p>The only form of magnesium that actually improves deep sleep — with evidence</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside>
+
+    <!-- EMAIL -->
+    <div class="sidebar-widget email-widget">
+      <div class="widget-title">Newsletter</div>
+      <h3>Free Biohacking Starter Stack PDF</h3>
+      <p>Get it now: the 12 supplements + 5 gadgets I actually use every single day.</p>
+      <form class="email-form" onsubmit="return false;">
+        <input type="email" placeholder="your@email.com" />
+        <button type="submit">Get Free PDF →</button>
+      </form>
+      <div class="email-note">No spam. Unsubscribe anytime.</div>
+    </div>
+
+    <!-- TOP PICKS -->
+    <div class="sidebar-widget">
+      <div class="widget-title">Top Affiliate Picks</div>
+      <div class="top-pick">
+        <div class="pick-icon">🛏️</div>
+        <div>
+          <div class="pick-name">Eight Sleep Pod 4</div>
+          <div class="pick-desc">Best sleep optimization on the market</div>
+          <div class="pick-commission">Commission: ~$160/sale</div>
+          <a href="#" class="pick-link">See deal →</a>
+        </div>
+      </div>
+      <div class="top-pick">
+        <div class="pick-icon">🌿</div>
+        <div>
+          <div class="pick-name">AG1 Athletic Greens</div>
+          <div class="pick-desc">Daily foundation supplement</div>
+          <div class="pick-commission">Commission: $30/sale</div>
+          <a href="#" class="pick-link">See deal →</a>
+        </div>
+      </div>
+      <div class="top-pick">
+        <div class="pick-icon">⚡</div>
+        <div>
+          <div class="pick-name">Onnit Alpha Brain</div>
+          <div class="pick-desc">Clinically studied nootropic stack</div>
+          <div class="pick-commission">Commission: 15%</div>
+          <a href="#" class="pick-link">See deal →</a>
+        </div>
+      </div>
+      <div class="top-pick">
+        <div class="pick-icon">⌚</div>
+        <div>
+          <div class="pick-name">Oura Ring Gen 4</div>
+          <div class="pick-desc">Most accurate HRV & sleep tracker</div>
+          <div class="pick-commission">Commission: ~10%</div>
+          <a href="#" class="pick-link">See deal →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="sidebar-widget">
+      <div class="widget-title">Topics</div>
+      <div class="cat-list">
+        <div class="cat-item"><a href="#">😴 Sleep Optimization</a><span class="cat-count">14</span></div>
+        <div class="cat-item"><a href="#">🧠 Nootropics</a><span class="cat-count">11</span></div>
+        <div class="cat-item"><a href="#">⌚ Wearables</a><span class="cat-count">9</span></div>
+        <div class="cat-item"><a href="#">💊 Supplements</a><span class="cat-count">16</span></div>
+        <div class="cat-item"><a href="#">🔬 Biohacking 101</a><span class="cat-count">7</span></div>
+        <div class="cat-item"><a href="#">📊 Product Comparisons</a><span class="cat-count">8</span></div>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">Bio<span style="color:rgba(255,255,255,0.4)">Edge</span></div>
+      <p>Science-backed, honest reviews on biohacking, sleep optimization, nootropics, and wearables. We test everything ourselves — no press kits, no BS.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Topics</h4>
+      <a href="#">Sleep Optimization</a>
+      <a href="#">Nootropics</a>
+      <a href="#">Wearables</a>
+      <a href="#">Supplements</a>
+      <a href="#">Biohacking 101</a>
+    </div>
+    <div class="footer-col">
+      <h4>About BioEdge</h4>
+      <a href="#">About Us</a>
+      <a href="#">Review Methodology</a>
+      <a href="#">Affiliate Disclosure</a>
+      <a href="#">Contact</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 BioEdge. All rights reserved.</span>
+    <span>Affiliate Disclosure: We earn commissions from some links on this site.</span>
+  </div>
+</footer>
+
+</body>
+</html>

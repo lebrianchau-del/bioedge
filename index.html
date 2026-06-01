@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioEdge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Lora:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .logo {
+      font-family: 'Lora', serif;
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      letter-spacing: -1px;
+    }
+    .logo span { color: rgba(255,255,255,0.4); }
+    .tagline {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9rem;
+      margin-bottom: 48px;
+      text-align: center;
+    }
+    .lang-label {
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 20px;
+    }
+    .lang-cards {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .lang-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 28px 36px;
+      text-decoration: none;
+      color: #fff;
+      transition: background 0.2s, border-color 0.2s;
+      min-width: 180px;
+    }
+    .lang-card:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.3);
+      text-decoration: none;
+    }
+    .lang-flag { font-size: 2.8rem; }
+    .lang-name { font-size: 1rem; font-weight: 600; }
+    .lang-sub { font-size: 0.78rem; color: rgba(255,255,255,0.45); }
+    .footer-note {
+      margin-top: 48px;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.25);
+    }
+  </style>
+  <script>
+    // Auto-redirect based on browser language
+    const lang = navigator.language || navigator.userLanguage;
+    if (lang && lang.startsWith('vi')) {
+      window.location.href = './biohack-blog-vi.html';
+    }
+  </script>
+</head>
+<body>
+  <div class="logo">Bio<span>Edge</span></div>
+  <div class="tagline">Performance Optimization & Biohacking</div>
+  <div class="lang-label">Choose your language</div>
+  <div class="lang-cards">
+    <a href="./biohack-blog-en.html" class="lang-card">
+      <span class="lang-flag">🇺🇸</span>
+      <span class="lang-name">English</span>
+      <span class="lang-sub">English (US)</span>
+    </a>
+    <a href="./biohack-blog-vi.html" class="lang-card">
+      <span class="lang-flag">🇻🇳</span>
+      <span class="lang-name">Tiếng Việt</span>
+      <span class="lang-sub">Vietnamese</span>
+    </a>
+  </div>
+  <div class="footer-note">© 2026 BioEdge · Biohacking &amp; Performance</div>
+</body>
+</html>
